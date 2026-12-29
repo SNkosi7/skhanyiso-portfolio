@@ -336,3 +336,10 @@ style.textContent = `
   }
 `;
 document.head.appendChild(style);
+
+// Project category filter
+document.querySelectorAll('.chips button').forEach(button => button.addEventListener('click', () => {
+  const f = button.dataset.filter;
+  document.querySelectorAll('.chips button').forEach(b => b.setAttribute('aria-pressed', b === button));
+  document.querySelectorAll('.project-card').forEach(c => c.hidden = f !== 'all' && !c.dataset.cat.split(' ').includes(f));
+}));

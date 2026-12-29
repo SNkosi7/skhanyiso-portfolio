@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RideHills Game | Skhanyiso Nkosi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #1a1a2e;
+      --color-secondary: #16213e;
+      --color-accent: #0f4c75;
+      --color-accent-light: #3282b8;
+      --color-green: #06d6a0;
+      --color-orange: #ff6b35;
+      --color-off-white: #f8f9fa;
+      --color-light-gray: #e9ecef;
+      --color-gray: #6c757d;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', -apple-system, sans-serif;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-primary);
+      line-height: 1.7;
+      background: var(--color-off-white);
+    }
+
+    .back-link {
+      position: fixed;
+      top: 2rem;
+      left: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: white;
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: 50px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+    .back-link:hover { background: var(--color-primary); color: white; transform: translateX(-4px); }
+
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      color: white;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(255, 107, 53, 0.15) 0%, transparent 60%);
+    }
+    .hero-container { max-width: 900px; margin: 0 auto; position: relative; }
+    .project-category {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: rgba(255, 107, 53, 0.2);
+      border: 1px solid rgba(255, 107, 53, 0.4);
+      color: #ff6b35;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 620px;
+      line-height: 1.7;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meta-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.45); }
+    .meta-value { font-size: 0.95rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+
+    .tech-strip {
+      background: var(--color-primary);
+      padding: 1.5rem 2rem;
+    }
+    .tech-strip-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .tech-strip-label { color: rgba(255,255,255,0.45); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-right: 0.5rem; }
+    .tech-tag {
+      padding: 0.35rem 1rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.8);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .content { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 1.5rem;
+    }
+    h2 .accent { color: var(--color-orange); }
+    p { color: var(--color-gray); margin-bottom: 1rem; }
+
+    .section { margin-bottom: 4rem; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border-left: 4px solid var(--color-orange);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .feature-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.9rem; margin: 0; }
+
+    .code-block {
+      background: #1e1e2e;
+      border-radius: 12px;
+      padding: 1.5rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    .code-block pre {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: #cdd6f4;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .code-comment { color: #6c7086; }
+    .code-keyword { color: #cba6f7; }
+    .code-type { color: #89b4fa; }
+    .code-string { color: #a6e3a1; }
+    .code-number { color: #fab387; }
+
+    .scripts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .script-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .script-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-green);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .script-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.2rem; }
+    .script-card p { font-size: 0.82rem; margin: 0; line-height: 1.4; }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #fff8f5, #fff3ee);
+      border: 1px solid rgba(255,107,53,0.2);
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1.5rem 0;
+    }
+    .highlight-box h3 { font-size: 1.05rem; font-weight: 700; color: var(--color-orange); margin-bottom: 0.75rem; }
+    .highlight-box p { color: var(--color-primary); margin: 0; font-size: 0.95rem; }
+
+    .nav-footer {
+      background: white;
+      border-top: 1px solid var(--color-light-gray);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .nav-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: var(--color-primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-footer a:hover { background: var(--color-orange); transform: translateY(-2px); }
+  </style>
+<link rel="stylesheet" href="polish.css">
+</head>
+<body>
+
+  <a href="index.html" class="back-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M19 12H5M12 5l-7 7 7 7"/>
+    </svg>
+    Back to Portfolio
+  </a>
+
+  <section class="hero">
+    <div class="hero-container">
+      <span class="project-category">Game Development</span>
+      <h1>RideHills — 2D Platformer Game</h1>
+      <p>A fully playable Unity 2D platformer featuring surface-based physics, patrol AI enemies, dynamic audio mixing, and a polished game loop — from intro screen to win/lose states.</p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">Engine</span>
+          <span class="meta-value">Unity (URP 2D)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Language</span>
+          <span class="meta-value">C#</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Type</span>
+          <span class="meta-value">Final Academic Project</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Year</span>
+          <span class="meta-value">2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tech-strip">
+    <div class="tech-strip-inner">
+      <span class="tech-strip-label">Built with</span>
+      <span class="tech-tag">Unity 2D</span>
+      <span class="tech-tag">C#</span>
+      <span class="tech-tag">Rigidbody2D Physics</span>
+      <span class="tech-tag">Animator & State Machines</span>
+      <span class="tech-tag">AudioSource / AudioClip</span>
+      <span class="tech-tag">TextMesh Pro</span>
+      <span class="tech-tag">SceneManagement</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="section">
+      <h2>Project <span class="accent">Overview</span></h2>
+      <p>RideHills is a 2D side-scrolling platformer developed in Unity as a final academic project. The game features a complete gameplay loop — from an animated intro scene through a multi-hazard level to win and game-over states with distinct music for each outcome.</p>
+      <p>The core design challenge was building a movement system that felt responsive and nuanced, with terrain that meaningfully changes how the player moves. Ice surfaces accelerate the player while reducing deceleration; mud tiles slow movement speed. These physics differences are detected at runtime and also drive audio feedback — the background music pitch shifts upward on ice, giving a subtle auditory cue to the terrain change.</p>
+    </div>
+
+    <div class="section">
+      <h2>Core <span class="accent">Features</span></h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏃</div>
+          <h3>Surface-Based Physics</h3>
+          <p>Ice increases slip (low deceleration), mud reduces speed. The surface is detected via Physics2D overlap checks at the ground point in real time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎵</div>
+          <h3>Dynamic Audio Mixing</h3>
+          <p>Background music pitch shifts to 1.25× on ice and resets to 1.0× on normal ground. Mid-air transitions are deliberately preserved to avoid jarring cuts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🐸</div>
+          <h3>Patrol Enemy AI</h3>
+          <p>Frog enemies use a sine-wave hop arc between two patrol points. They only move horizontally while airborne and idle when on the ground — matching animation states.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🪙</div>
+          <h3>Coin Collection System</h3>
+          <p>Coins trigger collection animations, play SFX, update the HUD counter, and self-disable on pickup via a dedicated CoinPickup script.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">❤️</div>
+          <h3>Lives & Respawn</h3>
+          <p>GameManager singleton tracks lives. On death with lives remaining, the player respawns at their start position. At zero lives, game-over music plays and the panel appears.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎬</div>
+          <h3>Intro Scene & Win State</h3>
+          <p>A dedicated intro scene loads before gameplay. Reaching the finish line triggers level-complete music and a victory panel — all handled through Unity's SceneManagement.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>C# Scripts <span class="accent">Written</span></h2>
+      <div class="scripts-grid">
+        <div class="script-card">
+          <div class="script-dot"></div>
+          <div>
+            <h4>PlayerController.cs</h4>
+            <p>Movement, jumping, sprite flipping, surface detection, audio feedback</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-dot"></div>
+          <div>
+            <h4>GameManager.cs</h4>
+            <p>Singleton, coins, lives, win/lose states, music control, scene reload</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-dot"></div>
+          <div>
+            <h4>PatrolEnemy.cs</h4>
+            <p>Sine-wave hop movement, patrol point switching, sprite facing, trigger damage</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-dot"></div>
+          <div>
+            <h4>CoinPickup.cs</h4>
+            <p>Trigger detection, animation trigger, SFX, GameManager callback</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-dot"></div>
+          <div>
+            <h4>CameraFollow2D.cs</h4>
+            <p>Smooth camera tracking with configurable offset and damping</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-dot"></div>
+          <div>
+            <h4>IntroManager.cs</h4>
+            <p>Intro scene logic — triggers scene transition to main gameplay</p>
+          </div>
+        </div>
+        <div class="script-card">
+          <div class="script-dot"></div>
+          <div>
+            <h4>FinishLine.cs</h4>
+            <p>Detects player reaching the goal and calls GameManager.LevelComplete()</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Technical <span class="accent">Highlight</span></h2>
+      <div class="highlight-box">
+        <h3>Dynamic Surface Detection + Audio Feedback</h3>
+        <p>One of the more interesting design decisions was tying audio pitch to surface type. Rather than just changing movement feel, the music pitch rises on ice — giving an intuitive sensory layer that reinforces the physics change without any UI indicator needed.</p>
+      </div>
+      <div class="code-block">
+        <pre><span class="code-comment">// PlayerController.cs — Surface detection drives both physics AND audio</span>
+<span class="code-keyword">if</span> (backgroundMusicSource != <span class="code-keyword">null</span>)
+{
+    <span class="code-keyword">if</span> (isGrounded)
+    {
+        backgroundMusicSource.pitch = onIce ? <span class="code-number">1.25f</span> : <span class="code-number">1f</span>;
+        <span class="code-comment">// Mid-air: no change — preserves pitch through the jump arc</span>
+    }
+}
+
+<span class="code-comment">// PatrolEnemy.cs — Sine-wave creates a natural hop arc</span>
+<span class="code-type">float</span> wave = Mathf.Sin(Time.time * <span class="code-number">5f</span>);
+<span class="code-keyword">if</span> (wave > <span class="code-number">0f</span>) {
+    <span class="code-type">float</span> newX = Mathf.MoveTowards(transform.position.x, currentTarget.position.x, speed * Time.deltaTime);
+    transform.position = <span class="code-keyword">new</span> <span class="code-type">Vector2</span>(newX, baseY + wave * <span class="code-number">0.5f</span>);
+    animator.SetBool(<span class="code-string">"IsMoving"</span>, <span class="code-keyword">true</span>);
+} <span class="code-keyword">else</span> {
+    transform.position = <span class="code-keyword">new</span> <span class="code-type">Vector2</span>(transform.position.x, baseY);
+    animator.SetBool(<span class="code-string">"IsMoving"</span>, <span class="code-keyword">false</span>);
+}</pre>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>What I <span class="accent">Learned</span></h2>
+      <p>This project deepened my understanding of Unity's component architecture, particularly how to design loosely coupled systems — the GameManager singleton pattern meant that any script could report events (coin collected, life lost, level complete) without needing direct references to the UI or audio.</p>
+      <p>Working with the Animator state machine and ensuring animations matched physics state (especially for the frog enemy) taught me how important it is to keep gameplay logic and visual feedback in sync. The surface detection system also showed me how a single, small code change can meaningfully transform the feel of movement.</p>
+    </div>
+
+  </div>
+
+  <div class="nav-footer">
+    <a href="index.html">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M19 12H5M12 5l-7 7 7 7"/>
+      </svg>
+      Back to All Projects
+    </a>
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.feature-card, .script-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+<script src="motion.js"></script>
+</body>
+</html>
